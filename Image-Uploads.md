@@ -19,3 +19,11 @@ Metadata can be associated with an image at upload time. A title is mandatory; o
 # Displaying images
 
 Images are associated with a Biocache Occurrence record. To retrieve an image, perform an Occurrence Search against the biocache. Include the ```im=true``` query parameter to also fetch associated metadata.
+
+# Bulk Import
+
+The image upload service on the biocache is not suitable for high volumes of traffic, such as during the bulk import of profiles (which executes in multiple concurrent threads). Therefore, we need to use the bulk upload feature in the Collectory.
+
+The import script will need to create the following files containing image URLs and metadata:
+
+TBC...
