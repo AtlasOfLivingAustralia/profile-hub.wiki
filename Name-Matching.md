@@ -1,5 +1,3 @@
-# Name Matching
-
 Naming matching is a complicated process. It is triggered under three scenarios:
 
 1. When creating a new profile
