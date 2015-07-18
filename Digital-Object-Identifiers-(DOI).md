@@ -2,4 +2,4 @@ DOIs are universally unique, permanent identifiers for digital content. See [htt
 
 In the ALA Profiles, DOIs are assigned to the point-in-time snapshot PDFs of profile pages. This allows them to be cited via a permanent and unique URL.
 
-ALA Profiles are minted by the Australia National Data Service (ANDS).
+ALA Profiles DOIs are minted by the Australia National Data Service (ANDS).
