@@ -24,6 +24,8 @@ The ultimate source of names in the ALA Name Index is the NSL. Therefore, barrin
 
 Names are matched against the NSL to allow access to the protolog for the name (the first recorded usage of the name), and the APNI name concepts (which the user can select from on the Profile Edit page).
 
+Names are matched to the NSL using the [acceptable-name service](https://biodiversity.org.au/nsl/docs/main.html#acceptable-name).
+
 ## Name matching when creating/editing a profile
 
 1. The user enters the name, with or without the authority (e.g. "Acacia dealbata" or "Acacia dealbata Link"
@@ -40,7 +42,7 @@ Names are matched against the NSL to allow access to the protolog for the name (
    1. If there is no matching name, or more than 1 matching name, then the system will present the user with options to
       1. Proceed with the name as they entered it, whereby the profile will NOT be matched to any name; or
       1. Manually select a matching name, whereby the profile name will be different to the matched name
-1. Once the first step is complete, the system will attempt to match the name against the NSL
+1. Once the first step is complete, the system will attempt to match the name against the NSL using the [acceptable-name service](https://biodiversity.org.au/nsl/docs/main.html#acceptable-name)
    1. If there is a single match, the profile will be automatically matched to that NSL name
       1. If the previous step, for any reason, did not identify the name authority, and the matched NSL name includes the authority, then the profile will use the authority from the NSL. This should rarely occur
       1. The protolog of the NSL name is recorded against the profile and will be displayed under the name on the profile pages.
@@ -50,7 +52,7 @@ The user is also able to remove the matched name on the edit profile screen. Thi
 
 ### Nomenclature (aka concept)
 
-The user is able to select the appropriate nomenclature/concept from a list of available concepts (sourced from the NSL), if the name was matched to an NSL name.
+The user is able to select the appropriate nomenclature/concept from a list of available concepts (sourced from the NSL's [apni-concepts service](https://biodiversity.org.au/nsl/docs/main.html#apni-concepts)), if the name was matched to an NSL name.
 
 ## Name matching during a bulk import
 
@@ -58,7 +60,7 @@ The user is able to select the appropriate nomenclature/concept from a list of a
    1. If there is a single match, regardless of whether it was an exact match or not, then the system will match the profile to that name
    1. If there was no match, or multiple matches, then the system will not match the name
 1. If the source data includes an NSL name identifier, then the system will match the profile to that NSL name
-1. If the source data does not include an NSL name identifier, then the system will attempt to match the name against the NSL
+1. If the source data does not include an NSL name identifier, then the system will attempt to match the name against the NSL using the [acceptable-name service](https://biodiversity.org.au/nsl/docs/main.html#acceptable-name)
    1. If there is a single match, the profile will be matched to that NSL name
       1. If the previous step, for any reason, did not identify the name authority, and the matched NSL name includes the authority, then the profile will use the authority from the NSL. This should rarely occur
       1. The protolog of the NSL name is recorded against the profile and will be displayed under the name on the profile pages.
@@ -73,7 +75,7 @@ There are several options for the selection of the nomenclature/concept during t
    1. APC or Latest - if there is an APC concept, use it; otherwise, use the most recent concept
    1. Latest - use the most recent concept
    1. Containing Text - try to find the most recent concept where the name contains certain text (e.g. find the concept with "Flora of NSW" or "Flora of New South Wales")
-   1. NSL Search - if the source data includes a concept reference, attempt to find that reference in the NSL using the [Find Concept NSL Service](https://biodiversity.org.au/nsl/docs/main.html#find-concept)
+   1. NSL Search - if the source data includes a concept reference, attempt to find that reference in the NSL using the [find-concept service](https://biodiversity.org.au/nsl/docs/main.html#find-concept)
 
 It is important to note that any automated matching process during the bulk import will result in some level of inaccuracy.
 
