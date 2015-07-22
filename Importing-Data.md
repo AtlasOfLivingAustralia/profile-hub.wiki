@@ -3,8 +3,8 @@
 1. What is the name or your collection/organisation (this is used to create the Collectory Data Resource)
 1. What NSL name and nomenclature matching strategy do you wish to use (see the Name Matching page)
 1. Do you wish to bulk import images?
-   1. If yes, then the customer will need to:
-      1. Provide metadata for each image. At a minimum, the customer needs to provide the URL to download the image (upload of image files is not currently supported) and the image title.
+   1. If yes, then the customer will need to provide metadata for each image:
+      1. At a minimum, the customer needs to provide the URL to download the image (upload of image files is not currently supported) and the image title.
       1. Creator (Photographer or illustrator), Rights Statement, Rights Holder and Licence (Creative Commons variant) should also be provided, but are not mandatory.
 
 ## Creating a new collection
