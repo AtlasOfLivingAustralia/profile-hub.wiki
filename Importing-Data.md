@@ -1,6 +1,4 @@
-##
-
-Questions to be asked of the customer:
+## Questions to be asked of the customer:
 
 1. What is the name or your collection/organisation (this is used to create the Collectory Data Resource)
 1. What NSL name and nomenclature matching strategy do you wish to use (see the Name Matching page)
