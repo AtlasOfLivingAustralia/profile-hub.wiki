@@ -2,6 +2,7 @@ eFlora Reports
 ====
 
 ## General Info
+
 This piece of documentation provides some information and guidelines around how the eFlora report has been implemented and what libraries and tools have been used in the development process.
 
 The first prototype of the report tried to use the [Wkhtmltopdf Grails plugin](https://grails.org/plugin/wkhtmltopdf) but there were memory issues when generating really big documents (some pdfs can contain thousands of pages). The use case of adding a TOC, a cover page as well as adding page indexes in the footer were also very difficult to implement using this mechanism.
@@ -9,7 +10,8 @@ The first prototype of the report tried to use the [Wkhtmltopdf Grails plugin](h
 After that, we decided to give a go to the good old JasperReports (JR) library that has been battle tested for quite a few years already, although in principle, not as easy to use as the previous approach.
 
 ## Requirements
-- JRE 1.7+
+
+- JRE 1.7+ (there can be problems with old versions of Java 7 & 8)
 - Jaspersoft Studio 6.1.0: http://community.jaspersoft.com/project/jaspersoft-studio/releases
 - Groovy 2.3.x+: use GVM to install (2.3.10 was used during development). Eg:
 ```
@@ -17,6 +19,7 @@ gvm install groovy 2.3.10
 ```
 
 ## Reporting engine and tooling
+
 As we already mentioned, the chosen reporting engine is called [JasperReports](http://community.jaspersoft.com/project/jasperreports-library). More specifically we are using the latest version to date which is 6.1.0. Since version 6 also hapens that a new [`Report Book`](http://community.jaspersoft.com/documentation/tibco-jaspersoft-studio-user-guide/v610/report-books) feature has been added which covers our requirements of having a TOC, a cover page and a colophon page. This version also provides better support for JSON based Data Sources, which is what has been used to populate this report.
 
 To start with JR is essential to read the following guide:
@@ -57,6 +60,7 @@ To integrate JR inside our Grails app we have used the [Jasper Grails plugin](ht
 To start developing the report using Jaspersoft Studio we need to import the project from our source code. Given the special nature of a JasperReport project all the Eclipse IDE specific meta-information has also been checked in our SCM repository, including the `.classpath` and '.project' files, as well as the `.settings` folder.
 
 ### Steps to import the project
+
 1. Open Jaspersoft Studio.
 2. Make sure you use a workspace whose root folder is outside the profile-hub local repository.
 3. On the "Report Design" perspective we choose File -> Import to open the import dialog.
@@ -66,13 +70,16 @@ To start developing the report using Jaspersoft Studio we need to import the pro
 7. After that you should have the project available in your workspace.
 
 ### Setup classpath library dependencies
+
 Given that the `.classpath` file is machine dependant, the JRE and Groovy dependencies will be probably broken as you might have them in a different place.
 
 To fix it:
+
 1. Right click and the project and select: "Build Path" -> "Configure Build Path"...
 2. Edit the JRE and Groovy library locations if required
 
 ### Setup JSON data source sample file location for testing
+
 In order to render the report for development purposes without having to run tho whole profile-hub app, we use a sample JSON file that is configured using its absolute path in your file system. That means you will probably have to modify to point to the `Acacia-paradoxa-DC.json` file using its current absolute path:
 
 1. In the "Repository Explorer" tab, right-click on the "JSON Sample Data Source" and click on the "Edit Data Adapter" option as per the following screenshot:
@@ -81,18 +88,20 @@ In order to render the report for development purposes without having to run tho
 
 After all that you should be able to compile the reports and preview the report output.
 
-## Considerations
-TODO
+## Other considerations
 
-main report file
+* The main or master report file is the `PROFILES.jrxml` file. You will have to open this file to run a full preview of the report. All the other `.jrxml` files are subreports.
 
-groovy as the default expression language instead of Java
+* Groovy language is used as the default expression language in all reports instead of Java. Here is why -> [link](http://community.jaspersoft.com/documentation/tibco-jaspersoft-studio-user-guide/v610/using-groovy-language-expressions)
 
-.jasper files are not to be included in the Git report.
+* `.jasper` files are not to be included in the Git repository.
 
-.jasper files are opened in JaspersoftStudio the same way as .jrxml files. That can mislead the developers and make them loose all their changes next time the compilation process is run.
+* `.jasper` files are opened in Jaspersoft Studio the same way as `.jrxml` files. That can mislead the developers and make them loose all their changes next time the compilation process is run. So I suggest to filter all `.jasper` files from the project view like this:
+![exclude .jasper files step 1](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/03-jr-js-import.png)
+![exclude .jasper files step 2](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/04-jr-js-import.png)
 
-compilation script in Grails `_Events.groovy` script file
+* All the `.jrxml` files are compiled into `.jasper` files at compilation time via the Grails `_Events.groovy` script file
 
 ## Other resources
-TODO
+
+* Library to generate a QR code image for the report: [QRGen](http://glxn.net/2012/03/10/qrgen-a-small-wrapper-on-top-of-zxing-for-generating-qrcodes-in-java/)
