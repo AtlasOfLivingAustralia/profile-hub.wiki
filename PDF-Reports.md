@@ -9,6 +9,7 @@ The first prototype of the report tried to use the [Wkhtmltopdf Grails plugin](h
 After that, we decided to give a go to the good old JasperReports (JR) library that has been battle tested for quite a few years already, although in principle, not as easy to use as the previous approach.
 
 ## Requirements
+- JRE 1.7+
 - Jaspersoft Studio 6.1.0: http://community.jaspersoft.com/project/jaspersoft-studio/releases
 - Groovy 2.3.x+: use GVM to install (2.3.10 was used during development). Eg:
 ```
@@ -53,7 +54,7 @@ To integrate JR inside our Grails app we have used the [Jasper Grails plugin](ht
   }
 ```
 ## Project setup
-To start developing the report using Jaspersoft Studio we need to import the project from our source code. Given the special nature of a JasperReport project all the Eclipse IDE specific meta-information has also been checked in our SCM repository.
+To start developing the report using Jaspersoft Studio we need to import the project from our source code. Given the special nature of a JasperReport project all the Eclipse IDE specific meta-information has also been checked in our SCM repository, including the `.classpath` and '.project' files, as well as the `.settings` folder.
 
 ### Steps to import the project
 1. Open Jaspersoft Studio.
@@ -64,10 +65,34 @@ To start developing the report using Jaspersoft Studio we need to import the pro
 ![Import project dialog](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/01-jr-js-import.png)
 7. After that you should have the project available in your workspace.
 
+### Setup classpath library dependencies
+Given that the `.classpath` file is machine dependant, the JRE and Groovy dependencies will be probably broken as you might have them in a different place.
 
-## Consideration
+To fix it:
+1. Right click and the project and select: "Build Path" -> "Configure Build Path"...
+2. Edit the JRE and Groovy library locations if required
+
+### Setup JSON data source sample file location for testing
+In order to render the report for development purposes without having to run tho whole profile-hub app, we use a sample JSON file that is configured using its absolute path in your file system. That means you will probably have to modify to point to the `Acacia-paradoxa-DC.json` file using its current absolute path:
+
+1. In the "Repository Explorer" tab, right-click on the "JSON Sample Data Source" and click on the "Edit Data Adapter" option as per the following screenshot:
+![json data source](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/02-jr-js-import.png)
+2. That will open a dialog where you have to set the absolute path to the JSON sample file which is within the report sources at `.../grails-app/reports/profiles`
+
+After all that you should be able to compile the reports and preview the report output.
+
+## Considerations
 TODO
-compilation script in Grails `_events.groovy` script file
+
+main report file
+
+groovy as the default expression language instead of Java
+
+.jasper files are not to be included in the Git report.
+
+.jasper files are opened in JaspersoftStudio the same way as .jrxml files. That can mislead the developers and make them loose all their changes next time the compilation process is run.
+
+compilation script in Grails `_Events.groovy` script file
 
 ## Other resources
 TODO
