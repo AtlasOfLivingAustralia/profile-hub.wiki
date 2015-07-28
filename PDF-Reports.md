@@ -6,7 +6,7 @@ This piece of documentation provides some information and guidelines around how 
 
 The first prototype of the report tried to use the [Wkhtmltopdf Grails plugin](https://grails.org/plugin/wkhtmltopdf) but there were memory issues when generating really big documents (some pdfs can contain thousands of pages). The use case of adding a TOC, a cover page as well as adding page indexes in the footer were also very difficult to implement using this mechanism.
 
-After that, we decided to give a go to the good old JasperReports library that has been battle tested for quite a few years already, although in principle, not as easy to use as the previous approach.
+After that, we decided to give a go to the good old JasperReports (JR) library that has been battle tested for quite a few years already, although in principle, not as easy to use as the previous approach.
 
 ## Requirements
 - Jaspersoft Studio 6.1.0: http://community.jaspersoft.com/project/jaspersoft-studio/releases
@@ -16,9 +16,58 @@ gvm install groovy 2.3.10
 ```
 
 ## Reporting engine and tooling
-As we already mentioned, the chosen reporting engine is called [JasperReports](http://community.jaspersoft.com/project/jasperreports-library). More specifically we are using the latest version to date which is 6.1.0. Since version 6 also hapens that a new [`Report Book`](http://community.jaspersoft.com/documentation/tibco-jaspersoft-studio-user-guide/v610/report-books) feature has been added which covers our requirements of having a TOC, a cover page and a colophon page. To start with JasperReports is essential to read following guide:
-* JasperReports Ultimate Guide: [PDF](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/jasperreports-ultimate-guide-3v2.pdf)
+As we already mentioned, the chosen reporting engine is called [JasperReports](http://community.jaspersoft.com/project/jasperreports-library). More specifically we are using the latest version to date which is 6.1.0. Since version 6 also hapens that a new [`Report Book`](http://community.jaspersoft.com/documentation/tibco-jaspersoft-studio-user-guide/v610/report-books) feature has been added which covers our requirements of having a TOC, a cover page and a colophon page. This version also provides better support for JSON based Data Sources, which is what has been used to populate this report.
+
+To start with JR is essential to read the following guide:
+* "JasperReports Ultimate Guide": [PDF](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/jasperreports-ultimate-guide-3v2.pdf)
 * A good compilation of reference information and doco can be found in [this link](http://jasperreports.sourceforge.net/sample.reference.html).
 
-Jaspersoft Studio is a custom distribution of the Eclipse IDE with a plugin specifically designed to work with JasperReports. Familiarity with the Eclipse IDE would be beneficial, but the following guide is must read, regardless of your proficiency with the Eclipse IDE:
+Jaspersoft Studio is a custom distribution of the Eclipse IDE with a plugin specifically designed to work with JR, which among other things, provides a very convenient WYSIWYG editor. Familiarity with the Eclipse IDE would be beneficial, but the following guide is must read, regardless of your proficiency with the Eclipse IDE:
 * Jaspersoft Studio 6.1.0 guide: [PDF](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/jaspersoft-studio-user-guide_6.1.pdf) | [HTML](http://community.jaspersoft.com/documentation/tibco-jaspersoft-studio-user-guide/v610/getting-started-jaspersoft-studio)
+
+To integrate JR inside our Grails app we have used the [Jasper Grails plugin](https://grails.org/plugin/jasper), but adding some modifications on top:
+* Created the service `JasperNonTransactionalService` which does not require a classic relational DB based data source to be configured. Mainly because we don't have one as this app make use of web services as the backend. The modification performed have been included in a [Pull Request for this plugin](https://github.com/candrews/grails-jasper/pull/5).
+* Modified plugin dependencies so we can use JR lib version 6.1.0 instead of the one included with the plugin:
+```
+  dependencies {
+      ...
+
+      compile('net.sf.jasperreports:jasperreports:6.1.0') {
+          excludes 'antlr', 'commons-logging',
+                  'ant', 'mondrian', 'commons-javaflow','barbecue', 'xml-apis-ext','xml-apis', 'xalan', 'groovy-all', 'hibernate', 'saaj-api', 'servlet-api',
+                  'xercesImpl','xmlParserAPIs','spring-core','bsh', 'spring-beans', 'jaxen', 'barcode4j','batik-svg-dom','batik-xml','batik-awt-util','batik-dom',
+                  'batik-css','batik-gvt','batik-script', 'batik-svggen','batik-util','batik-bridge','persistence-api','jdtcore','bcmail-jdk16','bcprov-jdk16','bctsp-jdk16',
+                  'bcmail-jdk14','bcprov-jdk14','bctsp-jdk14','xmlbeans', 'olap4j'
+      }
+      compile 'net.sf.jasperreports:jasperreports-functions:6.1.0'
+      compile 'net.sf.jasperreports:jasperreports-fonts:6.1.0'
+      ...
+  }
+
+  plugins {
+      ...
+      compile(":jasper:1.11.0") {
+          excludes 'jasperreports'
+      }
+      ...
+  }
+```
+## Project setup
+To start developing the report using Jaspersoft Studio we need to import the project from our source code. Given the special nature of a JasperReport project all the Eclipse IDE specific meta-information has also been checked in our SCM repository.
+
+### Steps to import the project
+1. Open Jaspersoft Studio.
+2. Make sure you use a workspace whose root folder is outside the profile-hub local repository.
+3. On the "Report Design" perspective we choose File -> Import to open the import dialog.
+4. In the dialog we select "Existing Projects into Workspace" and click "Next".
+5. Now we need to select the directory that contains our JasperReport project within the profile-hub local repository. Relative to this repo location, the JR project should be at `.../grails-app/conf/reports`. Make sure you don't select the "Copy projects to workspace" option. Once you have everything as per the following screenshot you can click on "Finish":
+![Import project dialog](https://github.com/AtlasOfLivingAustralia/profile-hub/raw/master/doco/01-jr-js-import.png)
+7. After that you should have the project available in your workspace.
+
+
+## Consideration
+TODO
+compilation script in Grails `_events.groovy` script file
+
+## Other resources
+TODO
