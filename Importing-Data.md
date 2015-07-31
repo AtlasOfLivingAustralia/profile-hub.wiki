@@ -61,12 +61,6 @@ The main web service is ```[host]/import/profile```, which takes a JSON request 
             "editors": [""],
             "title": "",
             "text": ""
-            }],
-        "images": [{
-            "title": "(mandatory)",
-            "identifier": "(url to the image - mandatory)",
-            "creator": "",
-            "dateCreated": ""
             }]
     }]
 }
@@ -76,12 +70,13 @@ NOTES:
 
 * The import service will not allow two profiles with the same scientific names.
 
-The response will be a JSON document mapping Scientific Name to a status. For example:
+The response will be a JSON document mapping Scientific Name to a status, with any warnings or errors that may have occurred. For example:
 ```
-{
-    Name1: Success,
-    Name2: Exists,
-    Name3: Failed
+{[
+    "scientificName": {
+        "status": "success|warning|error",
+        "warnings": [],
+        "errors": []
     ...
-}
+]}
 ```
