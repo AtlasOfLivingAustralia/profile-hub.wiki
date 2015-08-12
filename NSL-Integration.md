@@ -113,7 +113,7 @@ A CSV with at least the following fields:
 
 * simple_name_html
 * full_name_html
-* id
+* id (this is the instance url, e.g. ```https://biodiversity.org.au/boa/name/apni/54425```)
 * rank
 * authority
 * proto_citation
