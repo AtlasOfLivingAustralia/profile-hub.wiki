@@ -1,3 +1,81 @@
+## Required Services
+
+The Profiles application uses the following NSL services
+
+### [acceptable-name](https://biodiversity.org.au/nsl/docs/main.html#acceptable-name)
+
+This is used to match user-entered names to the NSL. A response with a single name (i.e. ```count: 1```) is considered to be a match. 0 or more than 1 names are both treated as no match.
+
+#### Expected response structure (as of 12/8/15)
+Only the fields that we use are listed here.
+
+```
+{
+  "count": 1,
+  "names": [
+    {
+      "_links": {
+        "permalink": {
+          "link": "https://biodiversity.org.au/boa/name/apni/89770",
+          ...
+        }
+      },
+      ...
+      "primaryInstance": [
+        {
+          ...
+          "citationHtml": "Willis, J.H. & Court, A.B. (1956), Changes in the nomenclature of three Victorian Monocotyledons. <i>Muelleria</i> 1(1)"
+        }
+      ],
+      "fullName": "Poa fax J.H.Willis & Court",
+      "fullNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element> <authors><author id='8322' title='Willis, J.H. &amp; Court, A.B.'>J.H.Willis & Court</author></authors></name></scientific>",
+      "simpleName": "Poa fax",
+      "simpleNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element></name></scientific>"
+    }
+  ]
+}
+```
+
+### [apni-concepts](https://biodiversity.org.au/nsl/docs/main.html#apni-concepts)
+
+This service is used by the UI to display the nomenclature block (aka concept) and the drop-down list of concepts. See below for more details.
+
+#### Expected response structure (as of 12/8/15)
+Only the fields that we use are listed here.
+
+```
+{
+  "name": {
+    "...": ""
+  },
+  "references": [
+    {
+      "...": "",
+      "APCReference": "true",
+      "citation": "Smith, J. in Hooker, W.J. (ed.) (1846), An Enumeration of ferns cultivated in the Royal Gardens at Kew, in December 1845; with characters and observations on some of the genera and species. Botanical Magazine 72 (Comp.)",
+      "citationHtml": "Smith, J. in Hooker, W.J. (ed.) (1846), An Enumeration of ferns cultivated in the Royal Gardens at Kew, in December 1845; with characters and observations on some of the genera and species. <i>Botanical Magazine</i> 72 (Comp.)",
+      "citations": [
+        {
+          "instance": {
+            "class": "au.org.biodiversity.nsl.Instance",
+            "_links": {
+              "permalink": {
+                "link": "https://biodiversity.org.au/boa/instance/apni/936523",
+                "...": ""
+              }
+            }
+          },
+          "...": "",
+          "relationship": "taxonomic synonym: <scientific><name id='71252'><scientific><name id='70914'><element><i>Doodia</i></element></name></scientific> <element><i>maxima</i></element> <authors><author id='7475' title='Smith, John'>J.Sm.</author></authors></name></scientific>",
+          "...": ""
+        }
+      ]
+    }
+  ]
+}
+```
+
+
 ## Nomenclature
 
 During a bulk import, the system uses the NSL find-concepts service. This returns the _instanceId_ of the _first citation in the nomenclature block_.
