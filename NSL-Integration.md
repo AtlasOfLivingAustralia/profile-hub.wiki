@@ -6,6 +6,6 @@ When viewing/editing a profile, the system uses the NSL apni-concepts service. T
 
 This is due to performance issues during the bulk import: apni-concepts does a lot of work, and running the bulk import with several threads across 10-20,000 records put too much load on the NSL servers.
 
-The following sequence diagram outlines the basic flow for identifying a nomenclature concept.
+The following [sequence diagram](https://github.com/AtlasOfLivingAustralia/profile-hub/blob/master/doco/nomenclature_view.jpg) outlines the basic flow for identifying a nomenclature concept.
 
 ![](https://github.com/AtlasOfLivingAustralia/profile-hub/blob/master/doco/nomenclature_view.jpg)
