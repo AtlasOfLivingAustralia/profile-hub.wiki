@@ -30,14 +30,12 @@ Only the fields that we use are listed here.
       "fullName": "Poa fax J.H.Willis & Court",
       "fullNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element> <authors><author id='8322' title='Willis, J.H. &amp; Court, A.B.'>J.H.Willis & Court</author></authors></name></scientific>",
       "simpleName": "Poa fax",
-      "simpleNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element></name></scientific>",
-      "author": {
-         "name": "J.H.Willis & Court",
-         "...": ""
+      "simpleNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element></name></scientific>"
     }
   ]
 }
 ```
+Note: the name author is extracted from the ```fullNameHtml``` element by taking the text between the ```<authors>``` tags and stripping out any HTML.
 
 ### [apni-concepts](https://biodiversity.org.au/nsl/docs/main.html#apni-concepts)
 
