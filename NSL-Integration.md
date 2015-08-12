@@ -30,7 +30,10 @@ Only the fields that we use are listed here.
       "fullName": "Poa fax J.H.Willis & Court",
       "fullNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element> <authors><author id='8322' title='Willis, J.H. &amp; Court, A.B.'>J.H.Willis & Court</author></authors></name></scientific>",
       "simpleName": "Poa fax",
-      "simpleNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element></name></scientific>"
+      "simpleNameHtml": "<scientific><name id='89770'><scientific><name id='72805'><element><i>Poa</i></element></name></scientific> <element><i>fax</i></element></name></scientific>",
+      "author": {
+         "name": "J.H.Willis & Court",
+         "...": ""
     }
   ]
 }
@@ -75,6 +78,45 @@ Only the fields that we use are listed here.
 }
 ```
 
+### [find-concept](https://biodiversity.org.au/nsl/docs/main.html#find-concept)
+
+This service is used during the bulk import process to find the nomenclature block (aka concept). It is used instead of apni-concepts because it has better performance and only returns a single nomenclature.
+
+#### Expected response structure (as of 12/8/15)
+Only the fields that we use are listed here.
+
+```
+{
+  "...": "",
+  "instance": {
+    "class": "au.org.biodiversity.nsl.Instance",
+    "_links": {
+      "permalink": {
+        "link": "https://biodiversity.org.au/boa/instance/apni/578620",
+        "...": ""
+      }
+    },
+    "...": "",
+    "citation": "Parris, B.S. in McCarthy, P.M. (ed.) (1998), Doodia. Flora of Australia 48",
+    "citationHtml": "Parris, B.S. in McCarthy, P.M. (ed.) (1998), Doodia. <i>Flora of Australia</i> 48"
+  }
+}
+```
+
+### [export-nsl-simple](https://biodiversity.org.au/nsl/docs/main.html#export-nsl-simple)
+
+This service is used during the bulk import process to retrieve and cache all NSL names so we don't need to invoke a service for every name being imported.
+
+#### Expected response structure (as of 12/8/15)
+
+A CSV with at least the following fields:
+
+* simple_name_html
+* full_name_html
+* id
+* rank
+* authority
+* proto_citation
 
 ## Nomenclature
 
