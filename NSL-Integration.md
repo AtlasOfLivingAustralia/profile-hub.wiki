@@ -58,7 +58,7 @@ Only the fields that we use are listed here.
       "citations": [
         {
           "instance": {
-            "class": "au.org.biodiversity.nsl.Instance",
+            "...": "",
             "_links": {
               "permalink": {
                 "link": "https://biodiversity.org.au/boa/instance/apni/936523",
