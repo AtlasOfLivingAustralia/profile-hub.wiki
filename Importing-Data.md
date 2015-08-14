@@ -70,13 +70,30 @@ NOTES:
 
 * The import service will not allow two profiles with the same scientific names.
 
-The response will be a JSON document mapping Scientific Name to a status, with any warnings or errors that may have occurred. For example:
+The import process is _asynchronous_. The response from this service will be small JSON document with an ID and a status. e.g.
+
 ```
-{[
-    "scientificName": {
-        "status": "success|warning|error",
-        "warnings": [],
-        "errors": []
-    ...
-]}
+{
+    "status": "IN_PROGRESS",
+    "id": "9fb23e4a-e8ef-4e1e-8a28-6187d16edf9d",
+    "report": ""
+}
+```
+
+The ID can be used to poll for the import report using the service ```[host]/import/[ID]/report``` (e.g. import/9fb23e4a-e8ef-4e1e-8a28-6187d16edf9d/report). Poll periodically until the status = ```COMPLETE```.
+
+The response from the import report service will be a JSON document mapping Scientific Name to a status, with any warnings or errors that may have occurred. For example:
+```
+```
+{
+    "status": "COMPLETE",
+    "id": "9fb23e4a-e8ef-4e1e-8a28-6187d16edf9d",
+    "report": [
+        "scientificName": {
+            "status": "success|warning|error",
+            "warnings": [],
+            "errors": []
+        ...
+    ]
+}
 ```
