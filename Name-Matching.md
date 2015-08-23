@@ -50,7 +50,7 @@ Names are matched to the NSL using the [acceptable-name service](https://biodive
 
 The user is also able to remove the matched name on the edit profile screen. This is useful for cases where the system automatically matched to the wrong name during a bulk import (see below for more information on bulk imports).
 
-### Nomenclature (aka concept)
+### Choosing among multiple taxonomic concepts
 
 The user is able to select the appropriate nomenclature/concept from a list of available concepts (sourced from the NSL's [apni-concepts service](https://biodiversity.org.au/nsl/docs/main.html#apni-concepts)), if the name was matched to an NSL name.
 
@@ -66,7 +66,7 @@ The user is able to select the appropriate nomenclature/concept from a list of a
       1. The protolog of the NSL name is recorded against the profile and will be displayed under the name on the profile pages.
    1. If there is no match, or multiple matches, then the profile will not be matched to any NSL name
 
-### Nomenclature (aka concept)
+### Choosing among multiple taxonomic concepts
 
 There are several options for the selection of the nomenclature/concept during the import process:
 
