@@ -115,6 +115,19 @@
   * Author is fixed, and will be displayed below the profile title
   * Other categories can be controlled by the collection administrator
 
+### Options Menu
+* Show revision history: Displays a history of all changes to the profile
+* Lock for major revision: By default, all changes are immediately visible to the public as soon as they are saved. If you intend to make significant changes over a period of time, then you can lock the profile for major revision: this creates a separate 'draft' version of the profile for you to work on, while displaying the current state to the public. Your 'draft' changes will be visible to collection administrators, editors and reviewers, but no-one else.
+* Publish Draft Changes: Once your draft changes are complete, publish them to make them visible to the public.
+  * When DOIs are enabled, you will have the option of creating a snapshot version of the current publics state before publishing the changes.
+* Discard draft changes: if you decide you do not wish to continue with the draft, then you can discard it - this throws away all the changes, with no way to recover them.
+* Delete this profile: permanently remove the profile. No recovery.
+* Archive this profile: sets the profile to an 'archived' state, where is it still accessible via a direct link, but is not included in any search results. This allows a profile to be retained as a reference point when it becomes superseded by another profile (e.g. if a species is split or merged).
+
+### Edit Name
+* Allows the profile name to be changed
+* Follows the same rules as when creating a new profile
+* Can remove the matched name
 # Administration
 * 
 
