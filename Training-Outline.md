@@ -178,7 +178,11 @@
   * Citation instructions
 
 # Supporting Collections
-*
+* Facilitates sharing of information (attributes) between collections
 
 
 # Reviewing
+* A collection administrator adds a user with the 'Reviewer' role via the Access Control section of the admin page
+* That user can then see and add comments on any profile page within the collection.
+  * They cannot edit content
+* All collection administrators and editors also have Reviewer access.
