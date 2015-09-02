@@ -50,10 +50,76 @@
     * Profile Editors will also have Edit option
 
 
-# Editing
-*
+# Profile Editors
+* On the collection landing page, there is an option to Add a new Profile
+  * Presents a popup for the Profile Name
+  * Names need to be checked for a match against ALA and the NSL
+    * You can still create a profile without a match: the profile will not have any information that is sourced from the matched name (e.g. NSL concept)
+  * See [this page](https://github.com/AtlasOfLivingAustralia/profile-hub/wiki/Name-Matching) for details of the matching rules
+  * You can:
+    * Accept the match
+    * Manually match
+    * Create with no matching name
+* Once created, you will be presented with the Profile Edit page
+* Attributes
+  * Titles can be free-text, or from a controlled vocabulary. This is configured by the collection administrator.
+  * Text can include basic HTML formatting.
+  * Attributes form the core description of the profile
+  * Source: optional field containing the source (citation) of the information. Will be displayed below the text on the View page.
+  * Significant Edit: only visible if the collection administrator has elected to show contributors and editors for attributes (see Administration section)
+    * If selected, will prompt the user for the name of the person to be credited for the change: defaults to the editor, but can be overridden if it was a third party.
+    * This will result in the name being displayed on the View page below the text.
+  * Show history: displays a list of all changes made to the attribute, with the editor and date. Highlights difference between them. 
+    * Revert will replace the current text with the text from the history.
+  * Delete attribute: will remove the attribute from the profile
+* Nomenclature
+  * Allows the selection of the naming concept for this profile
+    * Will be displayed below the profile name on the view page
+  * Contains a list of available concepts from the NSL based on the matched name.
+  * If the name was not matched against the NSL then the list will be empty.
+* Links
+  * Allows addition of links to external sources of information
+* Biodiversity Heritage Library references
+  * More specific type of link, to add a reference to the BHL
+* Specimens
+  * Another specific type link, to add a reference to a specimen from the ALA's Biocache
+* Bibliography
+  * Allows for formatted citations of sources of information for the profile
+* Conservation & sensitivity lists
+  * Not editable 
+  * Shows all ALA Species Lists containing the profile name
+  * Collection administrators can nominate lists to be displayed
+* Status
+  * Not editable
+  * Shows Conservation Status where available (from the ALA)
+  * Shows any other status information from ALA Species Lists nominated by the collection administrator
+    * e.g. The collection administrator could upload a list of Bio Statuses to the ALA List Tool (lists.ala.org.au), then select that list on the collection administration page. Then the Status section for all profiles would display the bio status.
+* Taxonomy
+  * Not editable
+  * Shows the taxonomic structure based on the matched name. If the name was not matched then this section will be empty.
+  * If a profile exists for an item in the taxonomy, then the name will be a link to that profile
+  * The list icon beside each name displays a list of all profiles under that taxon
+* Images
+  * Lists all images available from the collection's image sources (additional sources can be configured by the collection administrator)
+  * Allows the editor to nominate the 'primary image' to be displayed at the top of the page, and to exclude any images he/she does not wish to display on the profile
+  * New images can be uploaded. 
+  * Images are stored in the ALA Image Repository under a creative commons licence.
+* Versions
+  * Point-in-time representations of the profile
+  * Intended for citation purposes
+  * Creates a PDF copy of the profile, including all dynamic content such as maps and images, at that point in time.
+  * Also creates a permanent reference called a DOI (digital object identifier) which can be cited
+  * Currently disabled in production until citation and copyright rules, and the PDF layout, are finalised
+* Authors and Acknowledgements
+  * Allows for the acknowledgement of any people/organisations who have contributed to the profile
+  * Author is fixed, and will be displayed below the profile title
+  * Other categories can be controlled by the collection administrator
 
 # Administration
 * 
+
+# Supporting Collections
+*
+
 
 # Reviewing
