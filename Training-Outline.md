@@ -1,5 +1,6 @@
 # Main landing page
 * Lists all public collections
+* Quick search: search for a profile name across all collections
 * Private collections can only be seen if you log in, and you have been registered with the collection
 * Footer:
   * ALA contact details (facebook, twitter, email)
@@ -48,10 +49,11 @@
       * NOT intended for citation purposes (see section on versions)
     * Profile Editors will also have Edit option
 
-# Administration
-* 
 
 # Editing
 *
+
+# Administration
+* 
 
 # Reviewing
