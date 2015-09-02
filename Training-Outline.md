@@ -48,6 +48,9 @@
     * General users will have Export as PDF: allows the generation of a PDF containing selected elements from the profile. 
       * NOT intended for citation purposes (see section on versions)
     * Profile Editors will also have Edit option
+  * Key tab
+    * Only visible if the collection administrator has selected a KeyBase project
+    * Will show the 'closest' key to the species: this depends on the structure of the keys in KeyBase. 
 
 
 # Profile Editors
@@ -128,8 +131,51 @@
 * Allows the profile name to be changed
 * Follows the same rules as when creating a new profile
 * Can remove the matched name
+
 # Administration
-* 
+* Edit Configuration button on the collection landing page
+* Allows customisation of the appearance of the collection, and configuration of data resources and the profile pages.
+* Site Overview
+  * Name and description of the collection. Description is displayed on the collection landing page
+* Access control
+  * Configure who can do what in the collection
+  * Private Collection: restricts access to the collection to certain users (no public visibility)
+* Branding
+  * Controls the appearance and contact information for the collection
+  * Short Name changes the URL 
+  * Copyright statement appears at the bottom of each profile page, and on the generated PDFs
+* Map configuration
+  * Allows selection of the source of occurrence maps. Most likely to be AVH for Australian collections.
+  * Gives the ability to exclude certain taxonomic levels (e.g. cultivars) from the maps
+  * State floras may wish to change the map centre and zoom level
+* Keys configuration
+  * Select the KeyBase project that corresponds to your collection. This adds the Identify tab to the collection landing page, and the Key tab to the profile pages
+* Approved Image Sources
+  * Nominate additional sources of images for your profiles, such as the Australian Plant Image Index. Each collection will have a default image source where uploaded images will be stored.
+* Approved Specimen/Observation sources
+  * Nominate the source of occurrence records to be displayed on the map. Most likely to be AVH for Australian collections
+* Approved Lists
+  * Controls the lists which will appear in the Conservation & Sensitivity Lists sections of the profile pages. By default, ANY list containing the profile's name will be displayed.
+* Status Lists
+  * Nominate list(s) containing species status information (e.g. bio status, weed status, etc) to be displayed in the Status section of the profile pages.
+* Supporting collections
+  * See below for details
+* Attribute vocabulary
+  * Allows the collection administrator to control the dynamic section titles on the profile pages
+    * Strict: editors must select from the list of titles (they cannot add their own)
+    * Not strict: editors can select from the list OR add their own
+    * Ordering of the terms controls the order in which the sections are displayed on the profile pages
+    * Mandatory indicator: causes an empty section to be displayed on the profile edit page to prompt the editor to fill it in.
+    * Delete: can only delete a term if it is not being used - if it is being used, you will be prompted for a replacement term.
+* Authorship and Attribution controls
+  * Enable/disable fine grained attribution. This controls whether the contributor/editor names are displayed against individual attributes on the profile view page
+* Authors & acknowledgements vocabulary
+  * Similar to Attribute Vocabulary
+* Glossary:
+  * Allows the collection administrator to upload a CSV file containing glossary terms and descriptions. 
+* About page content
+  * HTML formatted text to display on the about page
+  * Citation instructions
 
 # Supporting Collections
 *
