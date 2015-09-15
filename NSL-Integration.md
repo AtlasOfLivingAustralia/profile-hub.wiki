@@ -41,7 +41,7 @@ Note: the name author is extracted from the ```fullNameHtml``` element by taking
 
 This service is used by the UI to display the nomenclature block (aka concept) and the drop-down list of concepts. See below for more details.
 
-#### Expected response structure (as of 12/8/15)
+#### Expected response structure (as of 12/9/15)
 Only the fields that we use are listed here.
 
 ```
@@ -66,9 +66,16 @@ Only the fields that we use are listed here.
               }
             }
           },
+          "page": "198",
           "...": "",
           "relationship": "taxonomic synonym: <scientific><name id='71252'><scientific><name id='70914'><element><i>Doodia</i></element></name></scientific> <element><i>maxima</i></element> <authors><author id='7475' title='Smith, John'>J.Sm.</author></authors></name></scientific>",
           "...": ""
+        }
+      ],
+      "notes": [
+        {
+          "instanceNoteKey": "Type",
+          "instanceNoteText": "\"Queensland? Leichhardt. S. Australia. Stony ground, Cooper's Creek A.C. Gregory.\""
         }
       ]
     }
