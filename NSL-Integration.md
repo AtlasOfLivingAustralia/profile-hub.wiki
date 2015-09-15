@@ -125,7 +125,7 @@ A CSV with at least the following fields:
 
 ## Nomenclature
 
-During a bulk import, the system uses the NSL find-concepts service. This returns the _instanceId_ of the _first citation in the nomenclature block_.
+During a bulk import, the system uses the NSL find-concepts service if the 'NSL search' [nomenclature matching strategy](https://github.com/AtlasOfLivingAustralia/profile-hub/wiki/Name-Matching#choosing-among-multiple-taxonomic-concepts-1) has been chosen. This returns the _instanceId_ of the _first citation in the nomenclature block_. If the source data includes a nomenclature id, then it is assumed that this id is also the _instanceId_ of the _first citation in the target nomenclature block_, NOT the reference id.
 
 When viewing/editing a profile, the system uses the NSL apni-concepts service. This returns all of the references (concepts), each with a list of citations. We need to store the _instanceId_ of the _first citation of the selected concept_, NOT the reference id.
 
