@@ -187,12 +187,4 @@ TBC
   * They cannot edit content
 * All collection administrators and editors also have Reviewer access.
 
-# Scenarios:
-## Making a major revision
-TBC
 
-## Merging two profiles
-TBC
-
-## Splitting a profile
-TBC 
