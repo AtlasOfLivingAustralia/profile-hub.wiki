@@ -60,11 +60,10 @@ The user is able to select the appropriate nomenclature/concept from a list of a
    1. If there is a single match, regardless of whether it was an exact match or not, then the system will match the profile to that name
    1. If there was no match, or multiple matches, then the system will not match the name
 1. If the source data includes an NSL name identifier, then the system will match the profile to that NSL name
-1. If the source data does not include an NSL name identifier, then the system will attempt to match the name against the NSL using the [acceptable-name service](https://biodiversity.org.au/nsl/docs/main.html#acceptable-name)
-   1. If there is a single match, the profile will be matched to that NSL name
-      1. If the previous step, for any reason, did not identify the name authority, and the matched NSL name includes the authority, then the profile will use the authority from the NSL. This should rarely occur
-      1. The protolog of the NSL name is recorded against the profile and will be displayed under the name on the profile pages.
-   1. If there is no match, or multiple matches, then the profile will not be matched to any NSL name
+1. If the source data does not include an NSL name identifier, then the system will attempt to match the name against the [NSL's Simple Name Export](https://biodiversity.org.au/nsl/docs/main.html#export-nsl-simple) using the logic outlined in the flow chart below.
+ 
+#### NSL Name matching process during the bulk data import
+![NSL Name matching flow chart](https://raw.githubusercontent.com/AtlasOfLivingAustralia/profile-hub/master/doco/BulkImportNameMatching.jpg)
 
 ### Choosing among multiple taxonomic concepts
 
