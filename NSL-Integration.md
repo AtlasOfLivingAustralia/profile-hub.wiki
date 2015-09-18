@@ -108,6 +108,29 @@ Only the fields that we use are listed here.
 }
 ```
 
+### [Name resource](https://biodiversity.org.au/nsl/docs/main.html#name)
+
+This is used when displaying a profile to retrive the protolgue and name status.
+
+#### Expected response structure (as of 18/09/15)
+Only the fields that we use are listed here.
+
+```
+{
+  "name": {
+    ...
+    "status": "legitimate",
+    ...
+    "primaryInstance": [
+      {
+        ...
+        "citationHtml": "Brown, R. (1810), <i>Prodromus Florae Novae Hollandiae</i>"
+      }
+    ]
+  }
+}
+```
+
 ### [export-nsl-simple](https://biodiversity.org.au/nsl/docs/main.html#export-nsl-simple)
 
 This service is used during the bulk import process to retrieve and cache all NSL names so we don't need to invoke a service for every name being imported.
@@ -122,6 +145,7 @@ A CSV with at least the following fields:
 * rank
 * authority
 * proto_citation
+* nom_stat
 
 ## Nomenclature
 
