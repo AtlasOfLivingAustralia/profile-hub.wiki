@@ -18,9 +18,9 @@
   1. Install Elastic Search (https://www.elastic.co/guide/en/elasticsearch/guide/current/_installing_elasticsearch.html)
   1. Read this: https://www.elastic.co/guide/en/elasticsearch/guide/current/index.html
   1. Change the cluster name for ES
-  1. [es_install_dir]/conf/elasticsearch.yml
-  1. Uncomment cluster.name
-  1. Change to something unique
+    1. [es_install_dir]/conf/elasticsearch.yml
+    1. Uncomment cluster.name
+    1. Change to something unique
 1. Change profile-service to run on a different port 
   1. In IntelliJ, edit the runtime configuration and add ``` -Dgrails.server.port.http=8081``` to the command line (change 8081 to whatever you want)
 1. Run both profile-hub and profile-service
