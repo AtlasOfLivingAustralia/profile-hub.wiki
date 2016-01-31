@@ -32,8 +32,7 @@
   1. Create a new collection
   1. Copy the GUID from the URL
   1. In a terminal, go to the root of the profile-service project
-  1. Run the following:
+  1. Run the following (you may need to change paths/ports to suit your environment):
 ```
 groovy scripts/FOAImport.groovy -f ../profile-hub/data/sample -p http://localhost:8081/profile-service -o [guid]
 ```
-  1. You may need to change paths/ports to suit your environment.
