@@ -27,3 +27,13 @@
 1. http://localhost:8080/profile-hub
 1. Follow the steps [here](https://github.com/AtlasOfLivingAustralia/profile-hub/wiki/Testing) to set up your environment to run the unit tests
 1. Follow the steps [here](https://github.com/AtlasOfLivingAustralia/profile-hub/wiki/PDF-Reports) to set up your environment to modify the Jasper Reports files
+1. Once the application is running, follow these steps to import some sample data:
+  1. Log in with an ALA Admin user
+  1. Create a new collection
+  1. Copy the GUID from the URL
+  1. In a terminal, go to the root of the profile-service project
+  1. Run the following:
+```
+groovy scripts/FOAImport.groovy -f ../profile-hub/data/sample -p http://localhost:8081/profile-service -o [guid]
+```
+  1. You may need to change paths/ports to suit your environment.
