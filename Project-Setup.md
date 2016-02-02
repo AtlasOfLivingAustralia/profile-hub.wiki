@@ -21,6 +21,10 @@
     1. [es_install_dir]/conf/elasticsearch.yml
     1. Uncomment cluster.name
     1. Change to something unique
+1. Install the name index
+  1. Download this file: http://s3.amazonaws.com/ala-nameindexes/20140610/namematching.tgz
+  1. Unzip it to ```/data/lucene/namematching13```
+    1. Change the ```name.index.location``` property of the profile-service config file if you want to put this somewhere else.
 1. Change profile-service to run on a different port 
   1. In IntelliJ, edit the runtime configuration and add ``` -Dgrails.server.port.http=8081``` to the command line (change 8081 to whatever you want)
 1. Run both profile-hub and profile-service
