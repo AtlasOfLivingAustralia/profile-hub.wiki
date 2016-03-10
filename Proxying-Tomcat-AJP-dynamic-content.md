@@ -52,8 +52,6 @@ import grails.util.Environment
 import org.apache.catalina.connector.*
 import org.apache.catalina.startup.Tomcat
 
-...
-
 eventConfigureTomcat = { Tomcat tomcat ->
     if (Environment.current == Environment.DEVELOPMENT) {
         println "### Enabling AJP/1.3 connector"
