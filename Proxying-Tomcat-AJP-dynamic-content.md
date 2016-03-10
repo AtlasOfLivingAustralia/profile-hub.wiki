@@ -168,7 +168,10 @@ try {
 Use an alternative HTTP client such as Apache HTTP Client or (my choice) [Square's OkHttp](http://square.github.io/okhttp/), which might look like this:
 
 ```groovy
-import okhttp3.*
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody
 
 ...
 
