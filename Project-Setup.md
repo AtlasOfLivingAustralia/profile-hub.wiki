@@ -15,7 +15,7 @@
 1. Copy the profile-service [template config file](https://github.com/AtlasOfLivingAustralia/ala-install/blob/master/ansible/roles/profile-service/templates/profile-service-config.properties) to ```/data/profile-service/config``` and fill in the variable values
 1. Install MongoDB
 1. Install Elastic Search 1.7.2
-  1. Install Elastic Search (https://www.elastic.co/guide/en/elasticsearch/guide/current/_installing_elasticsearch.html)
+  1. Install Elastic Search (https://www.elastic.co/guide/en/elasticsearch/reference/1.7/setup.html)
   1. Read this: https://www.elastic.co/guide/en/elasticsearch/guide/current/index.html
   1. Change the cluster name for ES
     1. [es_install_dir]/conf/elasticsearch.yml
