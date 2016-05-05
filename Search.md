@@ -7,7 +7,7 @@ Domain classes are mapped to the ES index via the ```static searchable = {}``` c
 - Profiles uses only 1 index, but the default for the grails ES plugin is to map each domain class to a separate index. We avoid this by specifying ```root = false``` in all searchable domain classes except Profile (which is the root for the index)
 - All associated and embedded objects need to be mapped as ```components``` so they end up as nested objects in the ES index (otherwise they result in reference objects, which we don't want)
 - There is a bug in the plugin when saving associated/embedded objects: if the object is not the index root then the parent object (Profile) is not updated. This has been fixed in a [pull request](https://github.com/noamt/elasticsearch-grails-plugin/pull/139), and a work-around put into Profile Service (see the ```AuditEventListener``` class in profile-service)
-- We need to support case-insensitive 'exact' match queries against name fields. "Exact match" in ES usually means a not_analysed term query, whereas "case insensitive" usually means an analysed match query, but match queries split search terms into individual words: therefore, we have to defined a custom analyser that uses the ```keyword``` tokenizer (which treats terms as a single token rather than a token per word), and the ```lowercase``` filter. This is a bit difficult when using the grails plugin.
+- We need to support case-insensitive 'exact' match queries against name fields. "Exact match" in ES usually means a not_analysed term query, whereas "case insensitive" usually means an analysed match query, but match queries split search terms into individual words. The best solution is to defined a custom analyser that uses the ```keyword``` tokenizer (which treats terms as a single token rather than a token per word), and the ```lowercase``` filter. This is a bit difficult when using the grails plugin. The fallback is to add some transient methods to the domain class which return the lower-case version of the fields where we want to do a 'case insensitive exact match', and to map them as not_analysed.
 
 
 There are two levels of search in Profiles: Free-text and Name.
@@ -26,3 +26,4 @@ All fields are analysed with the default ES analyser.
 Result ranks are boosted for matches against the scientificName, matchedName or name-related attributes. Otherwise, the default ES relevance scoring is used.
 
 # Name search
+TBD
