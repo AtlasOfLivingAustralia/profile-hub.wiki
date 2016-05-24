@@ -24,7 +24,7 @@
 1. Install the name index
   1. Download the latest names index file from http://s3.amazonaws.com/ala-nameindexes/
   1. Unzip it to ```/data/lucene/[filename]```
-    1. Change the ```name.index.location``` property of the profile-service config file if you want to put this somewhere else.
+    1. Change the ```name.index.location``` property of the profile-service config file to match the directory path
 1. Change profile-service to run on a different port 
   1. In IntelliJ, edit the runtime configuration and add ``` -Dgrails.server.port.http=8081``` to the command line (change 8081 to whatever you want)
 1. Run both profile-hub and profile-service
