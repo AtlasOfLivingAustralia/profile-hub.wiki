@@ -18,10 +18,12 @@ Metadata can be associated with an image at upload time. A title is mandatory; o
 
 Images are associated with a Biocache Occurrence record. To retrieve an image, perform an Occurrence Search against the biocache. Include the ```im=true``` query parameter to also fetch associated metadata.
 
-## Bulk Import
 
-The image upload service on the biocache is not suitable for high volumes of traffic, such as during the bulk import of profiles (which executes in multiple concurrent threads). Therefore, we need to use the bulk upload feature in the Collectory.
+# Image Storage
 
-The import script will need to create the following files containing image URLs and metadata:
-
-TBC...
+Profiles supports images from remote sources, private images and staged images. A private image is stored relative to
+the collection and associated profile /data/profile-hub/private_images/collectionId/profileUUID/imageID/imageID.jpg.
+The image directory also contains tile and thumbnail directories.
+A staged image is an image added while the profile is locked for major revisionand is treated similarly to a private
+ image until the profile is unlocked. Staged images are stored at /data/profile-hub/staged_images/collectionId/
+ profileUUID/imageID/imageID.jpg.
