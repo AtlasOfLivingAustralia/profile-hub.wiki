@@ -30,3 +30,4 @@ When the user first goes to the upload data page, the Sandbox's HTML and resourc
 
 All subsequent requests/posts to/from the server go via the Profile Hub. This means that the Sandbox UI is publicly visible, so someone could upload data directly. However, that data would then be essentially lost to them as there is no Hub and the biocache-service is hidden behind the Profiles UI. The uploaded data would not be associated with any collection, and so would not be visible.
 
+![](https://raw.githubusercontent.com/AtlasOfLivingAustralia/profile-hub/dev/doco/SandboxIntegration.jpg)
