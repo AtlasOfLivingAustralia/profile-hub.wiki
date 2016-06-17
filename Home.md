@@ -1,2 +1,2 @@
 ## Architecture
-![](https://raw.githubusercontent.com/AtlasOfLivingAustralia/profile-hub/master/doco/profiles_architecture.jpg)
+![](https://raw.githubusercontent.com/AtlasOfLivingAustralia/profile-hub/dev/doco/profiles_architecture.jpg)
