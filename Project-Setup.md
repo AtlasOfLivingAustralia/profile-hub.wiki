@@ -40,3 +40,23 @@
 ```
 groovy scripts/FOAImport.groovy -f ../profile-hub/data/sample -p http://localhost:8081/profile-service -o [guid]
 ```
+
+## Sandbox integration
+
+Profiles supports the use of a dedicated Sandbox instance to provide private occurrence data for collections ('private' in the sense that it is only visible through the Profiles application, not through any other ALA systems). See the Sandbox Integration wiki page for more info.
+
+If you need to make changes to the sandbox integration, then you will need to install and run the sandbox infrastructure. You have 2 options here:
+
+1. Run everything locally
+1. Run sandbox on a VM
+
+Option 1 is the most complicated, as you will need to install and configure Sandbox, SOLR, biocache-service and Cassandra. If you want to do that, then you're on your own.
+
+Option 2 is the simplest approach, but has a couple of drawbacks, the main one being that file uploads won't be possible unless your VM and local workstation can share a data directory.
+
+1. Run a local VM (use Vagrant/Virtual Box as per the ala-install instructions). 
+  1. Give it 8GB of memory - 4 is not enough to run all the sandbox stuff
+1. Run the ```sandbox.yml``` playbook from ala-install, using the ```ala-install/ansible/inventories/vagrant/profiles-vagrant``` inventory
+1. Change the ```sandbox.base.url=``` property of the profile-hub-config.properties file to ```profiles.vagrant1.ala.org.au/sandbox```
+
+At the time of writing, the sandbox did not include the CORS plugin, so you might need to deal with cross-origin errors.
