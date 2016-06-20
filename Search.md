@@ -12,6 +12,8 @@ Domain classes are mapped to the ES index via the ```static searchable = {}``` c
 
 There are two levels of search in Profiles: Free-text and Name.
 
+![](https://raw.githubusercontent.com/AtlasOfLivingAustralia/profile-hub/dev/doco/Search.jpg)
+
 # Free-text search
 
 Searches for the provided text in the following fields:
@@ -26,4 +28,14 @@ All fields are analysed with the default ES analyser.
 Result ranks are boosted for matches against the scientificName, matchedName or name-related attributes. Otherwise, the default ES relevance scoring is used.
 
 # Name search
-TBD
+
+Searches for the provided text in the following fields:
+
+- scientificName (aka profile name)
+- matchedName
+- archivedWithName (only if ```includeArchived = true``` - this is the original name the profile had at the time that it was archived, at which point the profile name is changed to ```[scientificName] Archived on...```
+- all user-entered attributes that have been flagged as being 'Name' attributes via the Collection Administration page's Attribute Vocabulary section.
+
+ScientificName and matchedName are matched using a term query where the only modification of the search term is to use a case-insensitive search. The ES analysers that are used in the free-text search will attempt to cater for spelling errors and punctuation differences: these are NOT carried out by the ES search. However, they are expected to be covered by the name matching steps - the ALA steps definitely cover this requirements, but I'm not sure if the NSL matching does.
+
+NOTE: As of 20/6/16, the two NSL steps in the diagram above are NOT fully implemented - a new version of the NSL search service is under development, and will be used as soon as it is available, and there will be additional future work required to support multiple taxonomic trees from the NSL.
