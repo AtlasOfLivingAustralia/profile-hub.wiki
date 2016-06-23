@@ -41,7 +41,7 @@ Note: the name author is extracted from the ```fullNameHtml``` element by taking
 
 This service is used by the UI to display the nomenclature block (aka concept) and the drop-down list of concepts. See below for more details.
 
-#### Expected response structure (as of 12/9/15)
+#### Expected response structure (as of 20/6/16)
 Only the fields that we use are listed here.
 
 ```
@@ -52,6 +52,11 @@ Only the fields that we use are listed here.
   "references": [
     {
       "...": "",
+      "_links": {
+        "permalink": {
+          "link": "..."
+        }
+      }, 
       "APCReference": "true",
       "citation": "Smith, J. in Hooker, W.J. (ed.) (1846), An Enumeration of ferns cultivated in the Royal Gardens at Kew, in December 1845; with characters and observations on some of the genera and species. Botanical Magazine 72 (Comp.)",
       "citationHtml": "Smith, J. in Hooker, W.J. (ed.) (1846), An Enumeration of ferns cultivated in the Royal Gardens at Kew, in December 1845; with characters and observations on some of the genera and species. <i>Botanical Magazine</i> 72 (Comp.)",
@@ -69,6 +74,9 @@ Only the fields that we use are listed here.
           "page": "198",
           "...": "",
           "relationship": "taxonomic synonym: <scientific><name id='71252'><scientific><name id='70914'><element><i>Doodia</i></element></name></scientific> <element><i>maxima</i></element> <authors><author id='7475' title='Smith, John'>J.Sm.</author></authors></name></scientific>",
+          "nameType": "...",
+          "fullName": "...",
+          "simpleName": "...",
           "...": ""
         }
       ],
@@ -87,7 +95,7 @@ Only the fields that we use are listed here.
 
 This service is used during the bulk import process to find the nomenclature block (aka concept). It is used instead of apni-concepts because it has better performance and only returns a single nomenclature.
 
-#### Expected response structure (as of 12/8/15)
+#### Expected response structure (as of 20/6/16)
 Only the fields that we use are listed here.
 
 ```
@@ -112,7 +120,7 @@ Only the fields that we use are listed here.
 
 This is used when displaying a profile to retrive the protolgue and name status.
 
-#### Expected response structure (as of 18/09/15)
+#### Expected response structure (as of 20/06/16)
 Only the fields that we use are listed here.
 
 ```
@@ -131,21 +139,24 @@ Only the fields that we use are listed here.
 }
 ```
 
-### [export-nsl-simple](https://biodiversity.org.au/nsl/docs/main.html#export-nsl-simple)
+### [Export Names as CSV](https://biodiversity.org.au/nsl/services/api/export/index/)
 
 This service is used during the bulk import process to retrieve and cache all NSL names so we don't need to invoke a service for every name being imported.
 
-#### Expected response structure (as of 12/8/15)
+#### Expected response structure (as of 20/6/16)
 
 A CSV with at least the following fields:
 
-* simple_name_html
-* full_name_html
-* id (this is the instance url, e.g. ```https://biodiversity.org.au/boa/name/apni/54425```)
-* rank
-* authority
-* proto_citation
-* nom_stat
+* canonicalName
+* canonicalNameHtml
+* scientificName
+* scientificNameHtml
+* scientificNameID (this is the instance url, e.g. ```https://biodiversity.org.au/boa/name/apni/54425```)
+* taxonRank
+* scientificNameAuthorship
+* namePublishedIn
+* namePublishedInYear
+* nomenclaturalStatus
 
 ## Nomenclature
 
