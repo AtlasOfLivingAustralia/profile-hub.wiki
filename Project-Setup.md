@@ -21,6 +21,7 @@
     1. [es_install_dir]/conf/elasticsearch.yml
     1. Uncomment cluster.name
     1. Change to something unique
+    1. Change the value elasticSearch.cluster.name (in the profile-service config file) to match the unique value you provided to Elasticsearch
 1. Install the name index
   1. Download this file: http://s3.amazonaws.com/ala-nameindexes/20140610/namematching.tgz
   1. Unzip it to ```/data/lucene/namematching13```
