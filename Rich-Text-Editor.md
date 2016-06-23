@@ -12,7 +12,8 @@ The version we are using is based on the _Basic_ version, with a few useful plug
 1. Add/remove additional plugins or languages using the controls on the UI
 1. Download the zip file
 1. Unpack the zip file and replace the contents of ```[projects dir]/profile-hub/web-app/thirdparty/ckeditor/``` 
-1. Update the config in ```profiles.js``` as necessary.
+1. Update the config in ```profiles.js``` as necessary
+1. Remove the directory ```[projects dir]/profile-hub/web-app/thirdparty/ckeditor/samples```.
 
 ### To add a custom plugin
 
