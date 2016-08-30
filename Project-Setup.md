@@ -39,8 +39,14 @@
   1. In a terminal, go to the root of the profile-service project
   1. Run the following (you may need to change paths/ports to suit your environment):
 ```
-groovy scripts/FOAImport.groovy -f ../profile-hub/data/sample -p http://localhost:8081/profile-service -o [guid]
+groovy scripts/FOAImport.groovy -f ../profile-hub/data/sample -p http://localhost:8008/profile-service -o [guid]
 ```
+
+***
+Note that the actual port for the command above is 8008, that is a special connector created on development that will allow an unlimited post size
+***
+
+
 
 ## Sandbox integration
 
