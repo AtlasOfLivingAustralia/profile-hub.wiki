@@ -23,7 +23,7 @@
     1. Change to something unique
     1. Change the value elasticSearch.cluster.name (in the profile-service config file) to match the unique value you provided to Elasticsearch
 1. Install the name index
-  1. Download the latest names index file from http://s3.amazonaws.com/ala-nameindexes/
+  1. Download the latest names index file from  http://biocache.ala.org.au/archives/nameindexes/  (At the time of writing this was the latest one 20160811/namematching-20160811.tgz)
   1. Unzip it to ```/data/lucene/[filename]```
     1. Change the ```name.index.location``` property of the profile-service config file to match the directory path
 1. Change profile-service to run on a different port 
