@@ -13,7 +13,7 @@
 ```
 1. Copy the profile-hub [template config file](https://github.com/AtlasOfLivingAustralia/ala-install/blob/master/ansible/roles/profile-hub/templates/profile-hub-config.properties) to ```/data/profile-hub/config``` and fill in the variable values
 1. Copy the profile-service [template config file](https://github.com/AtlasOfLivingAustralia/ala-install/blob/master/ansible/roles/profile-service/templates/profile-service-config.properties) to ```/data/profile-service/config``` and fill in the variable values
-1. Install MongoDB 3.0
+1. Install MongoDB 3.4
 1. Install Elastic Search [1.7.2](https://www.elastic.co/downloads/past-releases/elasticsearch-1-7-2)
   1. [Install Elastic Search](https://www.elastic.co/guide/en/elasticsearch/reference/1.7/_installation.html)
   1. Read this: https://www.elastic.co/guide/en/elasticsearch/guide/current/index.html
