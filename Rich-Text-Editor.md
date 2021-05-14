@@ -1,6 +1,32 @@
 Profiles is using CKEditor, wrapped in an AngularJS directive.
 
 CKEditor ([website](http://ckeditor.com/)) supports a lot of different plugins.
+## CKEditor 5 (version 2.5 and above)
+The version we are using is based on the Classic version, with a few useful plugins added in order to keep it as small as possible.
+
+### To update CKEditor
+
+1. Go to the [CKEditor Builder](https://ckeditor.com/ckeditor-5/online-builder/) page
+1. Click the ```classic``` button
+1. Add the plugins selected in ```[projects dir]/profile-hub/grails-app/assets/thirdparty/ckeditor5/src/ckeditor.js``` file using the online interface. This contains the built in plugins we are using. It also contains custom plugins. Make sure they are not added. Click Next.
+1. Choose the toolbar items and arrange them. Click next.
+1. Add/remove the languages using the controls on the UI
+1. Download the zip file
+1. Unpack the zip file and replace the contents of ```[projects dir]/profile-hub/grails-app/assets/thirdparty/ckeditor5/``` 
+1. Asset pipeline requires CKEditor to be in ES5. Therefore we need to transpile the code using babeljs. Install the following dependencies ```npm install --save babel-loader @babel/core @babel/preset-env regenerator-runtime```.
+1. Remove the directory ```[projects dir]/profile-hub/web-app/thirdparty/ckeditor/samples```.
+
+### To add a custom plugin
+
+_Do not put custom plugins in the thirdparty/ckeditor directory - they will easily be deleted when CKEditor is updated. Put them in ```js/ckeditor``` (the js directory contains only our custom js)._
+
+1. Create a new directory in ```[projects dir]/profile-hub/web-app/js/ckeditor/plugins``` with the name of your plugin.
+1. Add a ```plugin.js``` file
+1. Register the plugin in the plugin.js file using ```CKEDITOR.plugins.add('alaToolbar', {
+    init: function (editor) {...}```
+1. Update ```profiles.js``` and add a line like this ```    CKEDITOR.plugins.addExternal('<plugin>', config.contextPath + '/static/js/ckeditor/plugins/<plugin>/');```
+
+## CKEditor 4 (version 2.4.1 and below)
 
 The version we are using is based on the _Basic_ version, with a few useful plugins added in order to keep it as small as possible.
 
