@@ -47,6 +47,9 @@ _Do not put custom plugins in the thirdparty/ckeditor directory - they will easi
 1. Install ckeditor built in plugins from npm. Change directory to ```[projects dir]/profile-hub/grails-app/assets/thirdparty/ckeditor5/```. Then, ```npm install```.
 1. Create a new file in ```[projects dir]/profile-hub/web-app/javascript/ckeditor/plugins``` with the name of your plugin. See ```InsertImage.js``` for example.
 1. Register the plugin in the ```[projects dir]/profile-hub/grails-app/assets/thirdparty/ckeditor5/src/ckeditor.js``` file. See note 3 below.
+1. Run webpack ```npx webpack```. Build file should be found in ```build``` directory.
+1. Update ```build/ckeditor.js``` file by converting ```const``` keyword to ```var``` keyword. This part of code is inserted as string and escapes the transpiling process.
+
 ```
 import InsertImage from '../../../javascripts/ckeditor/plugins/insertimage.js'
 class Editor extends ClassicEditor {}
