@@ -1,7 +1,7 @@
 
 ## Grails
 
-The grails/groovy code is tested using the Spock framework. Tests live in the ```tests/unit/``` and ```tests/integration``` directories.
+The grails/groovy code is tested using the Spock framework. Tests live in the ```src/tests/groovy/``` and ```src/integration-test/groovy``` directories.
 
 ## Angular JS
 
@@ -36,19 +36,21 @@ The karma.conf.js file contains a list of all Javascript resources required for 
 ```
 // list of files / patterns to load in the browser
 files: [
-    'web-app/js/thirdparty/angular-1.3.13.min.js',
-    'web-app/js/thirdparty/angular-mocks-1.3.13.js',
-    'web-app/js/thirdparty/ui-bootstrap-tpls-0.12.0.js',
-    'web-app/js/angular/profiles.js',
-    'web-app/js/angular/utils/*.js',
-    'web-app/js/angular/services/*.js',
-    'web-app/js/angular/controllers/*.js',
-    'test/js/specs/**/*.js'
-],
+    'grails-app/assets/thirdparty/angular-1.3.13.min.js',
+    'grails-app/assets/thirdparty/angular-mocks-1.3.13.js',
+    'grails-app/assets/thirdparty/ui-bootstrap-tpls-0.12.0.js',
+    'grails-app/assets/javascripts/profileEditor/profiles.js',
+    'grails-app/assets/javascripts/profileEditor/utils/*.js',
+    'grails-app/assets/javascripts/profileEditor/services/*.js',
+    'grails-app/assets/javascripts/profileEditor/controllers/*.js',
+    'grails-app/assets/javascripts/profileEditor/templates/*.tpl.htm',
+    'grails-app/assets/javascripts/profileEditor/directives/*.js',
+    'src/test/js/specs/MockConfigModule.js',
+    'src/test/js/specs/**/*.js'],
 ```
 *The order is important!*
 
-Jasmine tests live in the ```tests/js/specs/``` directory. Update existing files or add new ones as necessary.
+Jasmine tests live in the ```src/tests/js/specs/``` directory. Update existing files or add new ones as necessary.
 
 ### Code Coverage
 
