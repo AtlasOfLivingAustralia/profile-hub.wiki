@@ -106,7 +106,6 @@
   * Lists all images available from the collection's image sources (additional sources can be configured by the collection administrator)
   * Allows the editor to nominate the 'primary image' to be displayed at the top of the page, and to exclude any images he/she does not wish to display on the profile
   * New images can be uploaded. 
-  * Images are stored in the ALA Image Repository under a creative commons licence.
 * Versions
   * Point-in-time representations of the profile
   * Intended for citation purposes
