@@ -1,4 +1,4 @@
-1. Install java 1.7 if you don't already have it
+1. Install java 1.8 if you don't already have it
 1. Clone profile-service and profile-hub from GitHub
 1. Create an IntelliJ project from existing source for each
 1. Create the following directory structure:
@@ -13,23 +13,23 @@
 ```
 1. Copy the profile-hub [template config file](https://github.com/AtlasOfLivingAustralia/ala-install/blob/master/ansible/roles/profile-hub/templates/profile-hub-config.properties) to ```/data/profile-hub/config``` and fill in the variable values
 1. Copy the profile-service [template config file](https://github.com/AtlasOfLivingAustralia/ala-install/blob/master/ansible/roles/profile-service/templates/profile-service-config.properties) to ```/data/profile-service/config``` and fill in the variable values
-1. Install MongoDB 3.4
-1. Install Elastic Search [1.7.2](https://www.elastic.co/downloads/past-releases/elasticsearch-1-7-2)
-  1. [Install Elastic Search](https://www.elastic.co/guide/en/elasticsearch/reference/1.7/_installation.html)
-  1. Read this: https://www.elastic.co/guide/en/elasticsearch/guide/current/index.html
+1. Install MongoDB 4.0
+1. Install Elastic Search [5.5](https://www.elastic.co/downloads/past-releases/elasticsearch-5-5-3)
+  1. [Install Elastic Search](https://www.elastic.co/guide/en/elasticsearch/reference/5.5/_installation.html)
+  1. Read this: https://www.elastic.co/guide/en/elasticsearch/reference/5.5/index.html
   1. Change the cluster name for ES
-    1. [es_install_dir]/conf/elasticsearch.yml
+    1. [es_install_dir]/config/elasticsearch.yml
     1. Uncomment cluster.name
     1. Change to something unique
     1. Change the value elasticSearch.cluster.name (in the profile-service config file) to match the unique value you provided to Elasticsearch
 1. Install the name index
-  1. Download the latest names index file from  http://biocache.ala.org.au/archives/nameindexes/  (At the time of writing this was the latest one 20160811/namematching-20160811.tgz)
+  1. Download the latest names index file from  http://biocache.ala.org.au/archives/nameindexes/  (At the time of writing this was the latest one namematching-20200214.tgz - lucene version 6)
   1. Unzip it to ```/data/lucene/[filename]```
     1. Change the ```name.index.location``` property of the profile-service config file to match the directory path
 1. Change profile-service to run on a different port 
-  1. In IntelliJ, edit the runtime configuration and add ``` -Dgrails.server.port.http=8081``` to the command line (change 8081 to whatever you want)
+  1. In IntelliJ, edit config file and add ```server.port=8081``` for profile-service and ```server.port=8098``` for profile-hub (change 8081 to whatever you want)
 1. Run both profile-hub and profile-service
-1. http://localhost:8080/profile-hub
+1. http://localhost:8098
 1. Follow the steps [here](https://github.com/AtlasOfLivingAustralia/profile-hub/wiki/Testing) to set up your environment to run the unit tests
 1. Follow the steps [here](https://github.com/AtlasOfLivingAustralia/profile-hub/wiki/PDF-Reports) to set up your environment to modify the Jasper Reports files
 1. Once the application is running, follow these steps to import some sample data:
@@ -39,11 +39,11 @@
   1. In a terminal, go to the root of the profile-service project
   1. Run the following (you may need to change paths/ports to suit your environment):
 ```
-groovy scripts/FOAImport.groovy -f ../profile-hub/data/sample -p http://localhost:8008/profile-service -o [guid]
+groovy scripts/FOAImport.groovy -f ../profile-hub/data/sample -p http://localhost:8080 -o [guid]
 ```
 
 ***
-Note that the actual port for the command above is 8008, that is a special connector created on development that will allow an unlimited post size
+Modify ```grails.controllers.upload.maxRequestSize``` to bulk import large data.
 ***
 
 
