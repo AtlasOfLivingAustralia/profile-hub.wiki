@@ -5,5 +5,5 @@ There are situations where mongo documents need to be updated by running scripts
 
 An example
 
-    cd ~/profile-service/scripts/mongo
+    cd ~/profile-service/src/scripts/mongo
     mongo localhost:27017/profiles addIsCustomMapConfigField.js
