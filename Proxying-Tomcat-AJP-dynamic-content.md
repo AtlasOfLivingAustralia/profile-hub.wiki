@@ -1,3 +1,5 @@
+# Not applicable for profile-hub version 3.0 and above
+
 # Intro
 
 When proxying between a hub frontend and a service backend, eg profiles publication downloads, there is some sort of incompatibility between Tomcat 7(.0.55?) with an Apache mod_proxy_ajp frontend and the Java 7 HttpUrlConnection HTTP client.  The exact cause is not 100% certain but appears to be related to chunked transfer encoding.
