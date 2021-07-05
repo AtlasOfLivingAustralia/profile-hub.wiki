@@ -1,3 +1,5 @@
+# Not applicable for profile-hub version 3.0 and above
+
 # Grails and the release plugin
 
 ## Background
