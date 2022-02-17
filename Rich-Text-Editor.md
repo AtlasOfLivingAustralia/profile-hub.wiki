@@ -19,6 +19,7 @@ The version we are using is based on the Classic version, with a few useful plug
 1. Run webpack ```npx webpack```. Build file should be found in ```build``` directory.
 1. Update ```build/ckeditor.js``` file by converting ```const``` keyword to ```var``` keyword. This part of code is inserted as string and escapes the transpiling process.
 1. More information on ES5 conversion can be [found here](https://ckeditor.com/docs/ckeditor5/latest/builds/guides/integration/advanced-setup.html#option-building-to-es5-target).
+1. More information to extract css to a file can be [found here](https://ckeditor.com/docs/ckeditor5/latest/builds/guides/integration/advanced-setup.html#option-extracting-css). Note class `ck-content` has to be added to apply the style on a page. 
 
 ```
 {
